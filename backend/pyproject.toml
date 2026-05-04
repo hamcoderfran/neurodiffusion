@@ -1,0 +1,30 @@
+[project]
+name = "neurodiffusion-studio"
+version = "0.1.0"
+description = "fMRI-guided image diffusion optimization with TRIBE v2 and pluggable brain model adapters"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+  "torch>=2.3",
+  "torchvision",
+  "fastapi>=0.110",
+  "uvicorn[standard]>=0.27",
+  "python-multipart",
+  "pydantic>=2",
+  "pillow",
+  "numpy",
+  "diffusers>=0.27",
+  "transformers>=4.40",
+  "accelerate",
+  "einops",
+  "ftfy",
+  "regex",
+  "lpips",
+  "huggingface_hub",
+]
+
+[project.optional-dependencies]
+tribe = ["tribev2[plotting] @ git+https://github.com/facebookresearch/tribev2.git"]
+clip = ["clip @ git+https://github.com/openai/CLIP.git"]
+
+[project.scripts]
+neurodiffusion-server = "neurodiffusion.api.server:main"

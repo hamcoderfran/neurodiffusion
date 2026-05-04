@@ -1,0 +1,14 @@
+{
+  "prompt": "a realistic human face in soft cinematic light",
+  "target_rois": ["FFC", "VVC", "PIT"],
+  "suppress_rois": ["V1"],
+  "steps": 80,
+  "lr": 0.02,
+  "verify_every": 20,
+  "guards": {
+    "aug": true,
+    "pipeline_verify": true,
+    "early_stop": true,
+    "dyn_penalty": true
+  }
+}
